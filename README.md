@@ -87,7 +87,8 @@ run in one command:
 - **The audit log survives `UPDATE` and `DELETE`.** Rules, tested.
 - **A crashed workflow resumes without re-running completed steps.** Durable
   execution on Postgres, side-effect counters proven.
-- **Events are exactly-once per consumer.** Transactional outbox; a rolled-back
+- **Each consumer handles an event once.** Transactional outbox; delivery is
+  at-least-once, and a (consumer, event id) key skips redeliveries. A rolled-back
   transaction leaves no orphan event.
 - **Cross-tenant access is denied by default.** Relationship-tuple authorization
   with the granting path returned on every allow.
