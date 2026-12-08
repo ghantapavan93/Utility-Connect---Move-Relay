@@ -92,8 +92,9 @@ run in one command:
   transaction leaves no orphan event.
 - **Cross-tenant access is denied by default.** Relationship-tuple authorization
   with the granting path returned on every allow.
-- **Ungrounded AI output never displays.** Every model claim must cite source
-  field ids; a prompt-injected "fact" has no citation and dies. PII is masked
+- **Uncited AI output never displays.** Every model claim must cite source
+  field ids; a prompt-injected "fact" has no citation and dies. A citation
+  proves the field exists, not that the claim matches it. PII is masked
   before input leaves the process. Model down → deterministic path serves.
 - **Contract drift quarantines.** Versioned per-channel schemas; failures land
   with machine-readable reasons, never force-fed.
